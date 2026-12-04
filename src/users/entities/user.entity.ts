@@ -1,0 +1,23 @@
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Item } from '../../items/entities/item.entity';
+
+@Entity('users')
+export class User {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column()
+  name: string;
+
+  @Column({ unique: true })
+  email: string;
+
+  @Column()
+  password: string; 
+
+  @CreateDateColumn()
+  createdAt: Date;
+
+  @OneToMany(() => Item, (item) => item.user)
+  items: Item[];
+}
