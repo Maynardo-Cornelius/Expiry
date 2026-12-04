@@ -6,6 +6,7 @@ import { AppService } from './app.service';
 import { ItemsModule } from './items/items.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -16,7 +17,7 @@ import { AuthModule } from './auth/auth.module';
       ssl: { rejectUnauthorized: false },
       autoLoadEntities: true,
       synchronize: true,
-    }), ItemsModule, UsersModule, AuthModule,
+    }), ItemsModule, UsersModule, AuthModule, ProductsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
